@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Robotics, 3D Printing Control &amp; Instrumentation</title>
+  <meta name="description" content="Portfolio specializing in robotics, additive manufacturing motion control, embedded firmware, and precision instrumentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-name">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Alex Mercer</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+        >
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero section">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono" id="hero-status">SYS // OPEN TO R&amp;D &amp; ENGINEERING ROLES</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Precision control for <em class="serif-accent">robotics</em>, additive manufacturing &amp; instrumentation.
+        </h1>
+
+        <p class="hero-summary" id="hero-summary">
+          Control systems and hardware instrumentation engineer designing real-time motion planners, closed-loop mechatronic actuators, and deterministic sensor acquisition pipelines.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Selected Work</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-hero">
+            <span id="copy-email-label">Copy Email</span>
+          </button>
+        </div>
+
+        <dl class="hero-meta" id="hero-meta"></dl>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">01 / SELECTED SYSTEMS</p>
+            <h2 class="section-title">Selected Work</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain" id="project-filters"></div>
+        </div>
+
+        <div class="project-list" id="project-list"></div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">02 / DISCIPLINES &amp; STACK</p>
+            <h2 class="section-title">Capabilities</h2>
+          </div>
+          <p class="section-note">End-to-end ownership from schematic &amp; sensor front-end to real-time control loops.</p>
+        </div>
+
+        <div class="capabilities-grid" id="capabilities-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">03 / BACKGROUND</p>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="timeline" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section border-top">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker mono">04 / COLLABORATION</p>
+          <h2 class="contact-title">Let’s build deterministic hardware &amp; control systems.</h2>
+          <p class="contact-copy" id="contact-copy">
+            Available for full-time engineering roles, mechatronics consulting, and custom instrumentation R&amp;D.
+          </p>
+        </div>
+
+        <div class="contact-links" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <span class="mono" id="footer-copy">© 2026 Alex Mercer</span>
+      <span class="mono" id="footer-coords">CONTROL · ADDITIVE · INSTRUMENTATION</span>
+    </div>
+  </footer>
+
+  <!-- Project Specification Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <span class="mono modal-index" id="modal-index">01</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close specification sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mono modal-domain" id="modal-domain"></p>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="spec-grid" id="modal-specs"></div>
+
+        <div class="modal-section">
+          <h4 class="mono modal-subtitle">SYSTEM ARCHITECTURE</h4>
+          <p class="modal-text" id="modal-architecture"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono modal-subtitle">KEY OUTCOMES</h4>
+          <ul class="modal-outcomes" id="modal-outcomes"></ul>
+        </div>
+
+        <div class="modal-footer" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
